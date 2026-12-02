@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>تقرير عن منصات التعليم الإلكتروني</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f2f6fa;
+            --card: #ffffff;
+            --text: #22313f;
+            --muted: #66788a;
+            --navy: #1b3a5c;
+            --teal: #2a8c8c;
+            --line: #dde6ee;
+            --soft: #eaf3f6;
+            --warm: #e9a23b;
+            --track: #dde6ee;
+            --heading: #1b3a5c;
+            --grad: linear-gradient(135deg, #1b3a5c, #24668a 55%, #2a8c8c);
+            --shadow: 0 8px 26px rgba(27, 58, 92, 0.08);
+            /* ألوان الرسم التعبيري */
+            --primary: #24668a;
+            --coral: #e08a4b;
+        }
+        body.dark {
+            --bg: #0f1a26;
+            --card: #172536;
+            --text: #e5edf5;
+            --muted: #9bb0c4;
+            --teal: #4fc3c3;
+            --line: #26394d;
+            --soft: #1c3045;
+            --track: #2c4157;
+            --heading: #9fd8e6;
+            --shadow: 0 8px 26px rgba(0, 0, 0, 0.4);
+            --primary: #5aa6d0;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 0 0 80px;
+            font-family: "IBM Plex Sans Arabic", Tahoma, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 2;
+            font-size: 17.5px;
+            text-align: justify;
+            transition: background-color 0.4s, color 0.4s;
+        }
+
+        /* ===== الترويسة الملونة ===== */
+        header {
+            position: relative;
+            overflow: hidden;
+            background: var(--grad);
+            color: #fff;
+            text-align: center;
+            padding: 60px 20px 56px;
+        }
+        header::before, header::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.07);
+        }
+        header::before { width: 380px; height: 380px; top: -170px; right: -90px; }
+        header::after  { width: 260px; height: 260px; bottom: -130px; left: -60px; }
+        .header-inner { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; }
+        header h1 {
+            margin: 0 0 28px;
+            font-family: "Noto Kufi Arabic", "IBM Plex Sans Arabic", sans-serif;
+            font-size: 2.3rem;
+            font-weight: 700;
+            line-height: 1.65;
+            color: #fff;
+        }
+        .student-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            text-align: right;
+        }
+        .student-info p {
+            margin: 0;
+            padding: 10px 18px;
+            font-size: 1rem;
+            font-weight: 500;
+            line-height: 1.7;
+            color: #fff;
+            background: rgba(255, 255, 255, 0.13);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            border-radius: 14px;
+        }
+        .student-info strong {
+            display: block;
+            color: #bfe6ea !important;
+            font-size: 0.82rem;
+            font-weight: 500;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 0 16px; }
+
+        /* ===== شريط الأزرار ===== */
+        .toolbar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px 16px;
+            margin: 0 -16px;
+            background: var(--card);
+            border-bottom: 1px solid var(--line);
+            box-shadow: 0 4px 16px rgba(27, 58, 92, 0.08);
+            transition: background-color 0.4s;
+        }
+        button {
+            font-family: inherit;
+            font-size: 0.92rem;
+            font-weight: 600;
+            padding: 8px 20px;
+            color: var(--heading);
+            background: transparent;
+            border: 1.5px solid var(--line);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.15s;
+        }
+        button:hover { background: var(--soft); border-color: var(--teal); transform: translateY(-2px); }
+        button:active { transform: translateY(0); }
+        #welcome-btn { background: var(--grad); border-color: transparent; color: #fff; }
+        #welcome-btn:hover { background: var(--grad); filter: brightness(1.1); }
+        body.dark #theme-btn,
+        body.highlight #highlight-btn {
+            background: var(--teal);
+            border-color: var(--teal);
+            color: #fff;
+        }
+        body.dark #theme-btn { color: #07202a; }
+
+        /* ===== رسالة الترحيب ===== */
+        #welcome-message {
+            display: none;
+            position: fixed;
+            bottom: 26px;
+            left: 50%;
+            z-index: 30;
+            width: min(92%, 460px);
+            padding: 14px 24px;
+            background: var(--navy);
+            color: #fff;
+            border-right: 5px solid var(--warm);
+            border-radius: 12px;
+            box-shadow: 0 14px 36px rgba(10, 30, 55, 0.35);
+            font-family: "Noto Kufi Arabic", "IBM Plex Sans Arabic", sans-serif;
+            font-size: 1.05rem;
+            font-weight: 600;
+            line-height: 1.9;
+            text-align: center;
+            transform: translateX(-50%);
+            animation: fadeUp 0.45s ease;
+        }
+        body.dark #welcome-message { background: #24668a; }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translate(-50%, 16px); }
+            to   { opacity: 1; transform: translate(-50%, 0); }
+        }
+
+        /* ===== الأقسام (بطاقات منظمة) ===== */
+        .container { counter-reset: sec; }
+        section {
+            counter-increment: sec;
+            position: relative;
+            overflow: hidden;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            box-shadow: var(--shadow);
+            padding: 34px 36px 28px;
+            margin: 28px 0;
+            transition: background-color 0.4s;
+        }
+        section::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 5px;
+            background: var(--grad);
+        }
+
+        h2 {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin: 0 0 18px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--line);
+            font-family: "Noto Kufi Arabic", "IBM Plex Sans Arabic", sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            line-height: 1.7;
+            color: var(--heading);
+        }
+        h2::before {
+            content: counter(sec);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex: none;
+            width: 40px; height: 40px;
+            border-radius: 12px;
+            background: var(--grad);
+            color: #fff;
+            font-family: "IBM Plex Sans Arabic", sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+        h3 {
+            margin: 26px 0 10px;
+            padding: 6px 16px;
+            background: var(--soft);
+            border-right: 4px solid var(--teal);
+            border-radius: 8px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            line-height: 1.9;
+            color: var(--heading);
+        }
+
+        p { margin: 10px 0; }
+        strong, b { font-weight: 700; color: var(--heading); }
+
+        /* ===== تلوين المعلومات المهمة ===== */
+        body.highlight section strong,
+        body.highlight section b {
+            padding: 1px 7px;
+            border-radius: 6px;
+            color: var(--text);
+            -webkit-box-decoration-break: clone;
+            box-decoration-break: clone;
+        }
+        body.highlight section strong { background: rgba(233, 162, 59, 0.30); }
+        body.highlight section b { background: rgba(42, 140, 140, 0.22); }
+
+        /* ===== الصورة التعبيرية ===== */
+        figure { margin: 26px 0 10px; text-align: center; }
+        .net-svg {
+            width: 100%;
+            max-width: 620px;
+            height: auto;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+        }
+        .net-svg .bg      { stroke: none; }
+        .net-svg .ring    { fill: none; stroke: var(--primary); stroke-width: 1.8; stroke-dasharray: 2 9; stroke-linecap: round; opacity: 0.55; }
+        .net-svg .link    { stroke: var(--primary); stroke-width: 1.8; stroke-dasharray: 6 6; opacity: 0.35; }
+        .net-svg .dev     { fill: #1b3a5c; }
+        .net-svg .scr     { fill: var(--card); }
+        .net-svg .line    { fill: var(--muted); opacity: 0.3; }
+        .net-svg .track   { fill: var(--track); }
+        .net-svg .node    { fill: var(--card); stroke: var(--primary); stroke-width: 2.5; }
+        .net-svg .node.c2 { stroke: var(--teal); }
+        .net-svg .node.c3 { stroke: var(--coral); }
+        .net-svg .emoji   { font-size: 30px; text-anchor: middle; dominant-baseline: central; }
+        .net-svg .lbl     { fill: var(--text); font-size: 14px; font-weight: 600; text-anchor: middle; }
+        .net-svg .live    { fill: var(--coral); }
+        .net-svg .live-t  { fill: #fff; font-size: 9px; font-weight: 700; text-anchor: middle; }
+        .net-svg .dot     { fill: var(--teal); opacity: 0.55; }
+        .net-svg .dot2    { fill: var(--coral); opacity: 0.55; }
+        figcaption { margin-top: 12px; color: var(--muted); font-size: 0.92rem; }
+
+        /* ===== الجدول ===== */
+        .table-wrap {
+            overflow-x: auto;
+            margin: 18px 0 8px;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+        }
+        table {
+            width: 100%;
+            min-width: 580px;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+            text-align: right;
+        }
+        thead th {
+            padding: 13px 16px;
+            background: var(--grad);
+            color: #fff;
+            font-weight: 600;
+        }
+        td {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--line);
+            line-height: 1.8;
+        }
+        tbody tr:nth-child(even) { background: var(--soft); }
+        tbody tr:last-child td { border-bottom: none; }
+        tbody tr { transition: background-color 0.2s; }
+        tbody tr:hover { background: rgba(42, 140, 140, 0.16); }
+
+        /* ===== المراجع ===== */
+        ul { list-style: none; padding: 0; margin: 14px 0 0; counter-reset: ref; }
+        li {
+            counter-increment: ref;
+            position: relative;
+            margin-bottom: 12px;
+            padding: 12px 58px 12px 16px;
+            background: var(--soft);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            font-size: 0.97rem;
+        }
+        li::before {
+            content: counter(ref);
+            position: absolute;
+            right: 14px; top: 14px;
+            width: 30px; height: 30px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%;
+            background: var(--teal);
+            color: #fff;
+            font-size: 0.9rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+        body.dark li::before { color: #07202a; }
+
+        footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.9rem;
+            margin-top: 34px;
+        }
+
+        @media (max-width: 600px) {
+            body { font-size: 16px; }
+            header { padding: 42px 14px 38px; }
+            header h1 { font-size: 1.55rem; }
+            section { padding: 26px 18px 20px; border-radius: 14px; }
+            h2 { font-size: 1.2rem; gap: 10px; }
+            h2::before { width: 34px; height: 34px; font-size: 1rem; }
+            button { padding: 7px 14px; font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+        <h1>تقرير شامل عن منصات التعليم الإلكتروني</h1>
+        <div class="student-info">
+            <p><strong style="color:#fff">اسم الطالب:</strong> أحمد محمود عبد العظيم راشد</p>
+            <p><strong style="color:#fff">الرقم الجامعي:</strong> 2502924</p>
+            <p><strong style="color:#fff">موضوع البحث:</strong> منصات التعليم الإلكتروني</p>
+        </div>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <div class="toolbar">
+            <button id="welcome-btn" type="button">👋 اضغط للترحيب</button>
+            <button id="theme-btn" type="button" class="secondary">🌙 تغيير الخلفية</button>
+            <button id="highlight-btn" type="button" class="secondary">🖍️ تلوين المعلومات المهمة</button>
+        </div>
+
+        <div id="welcome-message" role="status" aria-live="polite"></div>
+
+        <section>
+            <h2>المقدمة</h2>
+            <p>
+                شهد العالم في السنوات الأخيرة <strong>تحولاً رقمياً وسريعاً</strong> في مختلف المجالات، وكان للقطاع التعليمي النصيب الأكبر من هذا التطور. تعتبر <b>منصات التعليم الإلكتروني</b> إحدى أهم الأدوات والتقنيات الحديثة التي ساهمت في إعادة تشكيل مفهوم التعليم التقليدي ونقله إلى آفاق واسعة تتجاوز الحدود الجغرافية والزمانية.
+            </p>
+            <p>
+                يهدف هذا التقرير إلى تسليط الضوء على مفهوم منصات التعليم الإلكتروني، وأبرز مميزاتها، بالإضافة إلى استعراض أشهر المنصات المستعملة عالمياً وعربياً وتأثيرها على جودة العملية التعليمية.
+            </p>
+        </section>
+
+        <section>
+            <h2>عرض الموضوع</h2>
+
+            <h3>أولاً: أهداف وأهمية منصات التعليم الإلكتروني</h3>
+            <p>
+                تتيح المنصات التعليمية للطلاب الوصول إلى المحتوى الدراسي في أي وقت ومن أي مكان، كما توفر أدوات تفاعلية تزيد من استيعاب الطلاب وتدعم <strong>التعلم الذاتي</strong>.
+            </p>
+
+            <figure>
+                <svg class="net-svg" viewBox="0 0 600 420" role="img" aria-label="رسم تعبيري لشبكة التعلم الإلكتروني: جهاز لوحي يعرض درساً مباشراً تحيط به عناصر المحتوى والشهادات والتفاعل والإنجاز والتعلم العالمي والمهارات">
+                    <defs>
+                        <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" style="stop-color:var(--card)"/>
+                            <stop offset="1" style="stop-color:var(--soft)"/>
+                        </linearGradient>
+                        <linearGradient id="playGrad" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" style="stop-color:var(--primary)"/>
+                            <stop offset="1" style="stop-color:var(--teal)"/>
+                        </linearGradient>
+                    </defs>
+                    <rect class="bg" x="2" y="2" width="596" height="416" rx="26" fill="url(#bgGrad)"/>
+
+                    <!-- نقاط زخرفية -->
+                    <circle class="dot"  cx="150" cy="40"  r="5"/>
+                    <circle class="dot2" cx="450" cy="30"  r="4"/>
+                    <circle class="dot"  cx="570" cy="205" r="5"/>
+                    <circle class="dot2" cx="30"  cy="205" r="4"/>
+                    <circle class="dot"  cx="440" cy="395" r="5"/>
+                    <circle class="dot2" cx="160" cy="400" r="4"/>
+
+                    <!-- المدار والوصلات -->
+                    <ellipse class="ring" cx="300" cy="205" rx="250" ry="150"/>
+                    <line class="link" x1="84"  y1="130" x2="300" y2="205"/>
+                    <line class="link" x1="516" y1="130" x2="300" y2="205"/>
+                    <line class="link" x1="84"  y1="280" x2="300" y2="205"/>
+                    <line class="link" x1="516" y1="280" x2="300" y2="205"/>
+                    <line class="link" x1="300" y1="55"  x2="300" y2="205"/>
+                    <line class="link" x1="300" y1="355" x2="300" y2="205"/>
+
+                    <!-- الجهاز اللوحي -->
+                    <rect class="dev" x="213" y="122" width="174" height="166" rx="20"/>
+                    <rect class="scr" x="223" y="132" width="154" height="146" rx="12"/>
+                    <circle cx="236" cy="145" r="3.5" fill="#e08a4b"/>
+                    <circle cx="248" cy="145" r="3.5" fill="#e9b24b"/>
+                    <circle cx="260" cy="145" r="3.5" fill="#2a8c8c"/>
+                    <rect class="live" x="335" y="138" width="34" height="15" rx="7.5"/>
+                    <text class="live-t" x="352" y="148.5">LIVE</text>
+                    <circle cx="300" cy="190" r="27" fill="url(#playGrad)"/>
+                    <polygon points="292,177 292,203 314,190" fill="#ffffff"/>
+                    <rect class="track" x="237" y="232" width="126" height="8" rx="4"/>
+                    <rect fill="#2a8c8c" x="273" y="232" width="90" height="8" rx="4"/>
+                    <rect class="line" x="237" y="250" width="90" height="7" rx="3.5"/>
+                    <rect class="line" x="237" y="263" width="60" height="7" rx="3.5"/>
+
+                    <!-- العناصر المحيطة -->
+                    <circle class="node"    cx="300" cy="55"  r="34"/>
+                    <text class="emoji" x="300" y="56">🎓</text>
+                    <text class="lbl"   x="300" y="108">شهادات</text>
+
+                    <circle class="node c2" cx="516" cy="130" r="34"/>
+                    <text class="emoji" x="516" y="131">🌍</text>
+                    <text class="lbl"   x="516" y="183">تعلم عالمي</text>
+
+                    <circle class="node c3" cx="516" cy="280" r="34"/>
+                    <text class="emoji" x="516" y="281">🏆</text>
+                    <text class="lbl"   x="516" y="333">إنجاز</text>
+
+                    <circle class="node"    cx="300" cy="355" r="34"/>
+                    <text class="emoji" x="300" y="356">💡</text>
+                    <text class="lbl"   x="300" y="408">مهارات</text>
+
+                    <circle class="node c3" cx="84"  cy="280" r="34"/>
+                    <text class="emoji" x="84"  y="281">💬</text>
+                    <text class="lbl"   x="84"  y="333">تفاعل</text>
+
+                    <circle class="node c2" cx="84"  cy="130" r="34"/>
+                    <text class="emoji" x="84"  y="131">📚</text>
+                    <text class="lbl"   x="84"  y="183">محتوى</text>
+                </svg>
+                <figcaption>شكل (1): التفاعل والتعلم عبر المنصات الرقمية الحديثة</figcaption>
+            </figure>
+
+
+            <h3>ثانياً: مقارنة بين أبرز منصات التعليم الإلكتروني</h3>
+            <p>
+                تتنوع المنصات التعليمية بحسب الهدف منها، سواء كانت موجهة للتعليم الجامعي، الأكاديمي، أو التنمية المهنية. يوضح الجدول التالي مقارنة بين أبرز هذه المنصات:
+            </p>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>اسم المنصة</th>
+                            <th>نوع المنصة</th>
+                            <th>أبرز المميزات</th>
+                            <th>الجمهور المستهدف</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><b>Coursera</b></td>
+                            <td>عالمية / أكاديمية</td>
+                            <td>شراكات مع كبرى الجامعات، شهادات معتمدة</td>
+                            <td>طلاب الجامعات والمحترفون</td>
+                        </tr>
+                        <tr>
+                            <td><b>edX</b></td>
+                            <td>عالمية / غير ربحية</td>
+                            <td>دورات من جامعات مثل MIT وHarvard</td>
+                            <td>الراغبون في التعليم الأكاديمي العالي</td>
+                        </tr>
+                        <tr>
+                            <td><b>رواق (Rwaq)</b></td>
+                            <td>عربية / مفتوحة</td>
+                            <td>محتوى أكاديمي باللغة العربية مجاني</td>
+                            <td>الناطقون باللغة العربية</td>
+                        </tr>
+                        <tr>
+                            <td><b>Udemy</b></td>
+                            <td>عالمية / مهارية</td>
+                            <td>تنوع هائل في الدورات والمهارات العملية</td>
+                            <td>الراغبون في تطوير المهارات الفردية</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>ثالثاً: تحديات التعليم الإلكتروني</h3>
+            <p>
+                رغم الفوائد العديدة، إلا أن هناك بعض <b>التحديات</b> مثل الحاجة إلى <strong>اتصال قوي بالإنترنت</strong>، وقلة التفاعل المباشر أحياناً مقارنة بالتعليم الفعلي داخل القاعات الدراسية.
+            </p>
+        </section>
+
+        <section id="references">
+            <h2>المراجع</h2>
+            <p>تم الاعتماد في إعداد هذا التقرير على المصادر والمراجع التالية:</p>
+            <ul>
+                <li>عبد الله، محمد (2022). <i>مستقبل التعليم الرقمي في الوطن العربي</i>. دار المعرفة للنشر.</li>
+                <li>سالم، أحمد (2021). <i>تكنولوجيا التعليم والمعلوماتية: تطبيقات منصات التعلم الإلكتروني</i>. القاهرة: مكتبة التربية.</li>
+                <li dir="ltr" style="text-align:left">Siemens, G. (2014). <i>Digital Learning Platforms and the Future of Higher Education</i>. Journal of Educational Technology.</li>
+            </ul>
+        </section>
+
+        <footer>تم إعداد هذا التقرير بواسطة الطالب أحمد محمود عبد العظيم راشد</footer>
+    </div>
+
+    <script>
+        // 1) زر رسالة الترحيب (ضغطة تُظهر الرسالة، وضغطة ثانية تُخفيها)
+        const welcomeBtn = document.getElementById("welcome-btn");
+        const welcomeMsg = document.getElementById("welcome-message");
+
+        welcomeBtn.addEventListener("click", function () {
+            const isHidden = welcomeMsg.style.display !== "block";
+            if (isHidden) {
+                welcomeMsg.textContent = "أهلاً بك في تقرير منصات التعليم الإلكتروني";
+                welcomeMsg.style.display = "block";
+            } else {
+                welcomeMsg.style.display = "none";
+            }
+        });
+
+        // 2) زر تغيير الخلفية (الوضع الفاتح / الداكن)
+        const themeBtn = document.getElementById("theme-btn");
+
+        themeBtn.addEventListener("click", function () {
+            const isDark = document.body.classList.toggle("dark");
+            themeBtn.textContent = isDark ? "☀️ الخلفية الفاتحة" : "🌙 تغيير الخلفية";
+        });
+
+        // 3) زر تلوين المعلومات المهمة (تشغيل / إيقاف)
+        const highlightBtn = document.getElementById("highlight-btn");
+
+        highlightBtn.addEventListener("click", function () {
+            const on = document.body.classList.toggle("highlight");
+            highlightBtn.textContent = on ? "🖍️ إلغاء التلوين" : "🖍️ تلوين المعلومات المهمة";
+        });
+    </script>
+</body>
+</html>
